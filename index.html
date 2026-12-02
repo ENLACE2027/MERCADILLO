@@ -7,13 +7,129 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 font-sans min-h-screen flex flex-col justify-between">
+    <style>
+        /* Nieve cayendo suave sin interferir con clics */
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            z-index: 50;
+            user-select: none;
+            pointer-events: none;
+            color: #cbd5e1;
+            text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 11s, 3.5s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 105%; }
+        }
+        @keyframes snowflakes-shake {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(35px); }
+        }
+        .snowflake:nth-of-type(1)  { left: 4%;  font-size: 16px; animation-delay: 0s, 0s; }
+        .snowflake:nth-of-type(2)  { left: 12%; font-size: 22px; animation-delay: 2s, 1s; color: #94a3b8; }
+        .snowflake:nth-of-type(3)  { left: 21%; font-size: 14px; animation-delay: 5s, 0.5s; }
+        .snowflake:nth-of-type(4)  { left: 32%; font-size: 20px; animation-delay: 1s, 2s; }
+        .snowflake:nth-of-type(5)  { left: 44%; font-size: 15px; animation-delay: 7s, 1.5s; color: #94a3b8; }
+        .snowflake:nth-of-type(6)  { left: 56%; font-size: 22px; animation-delay: 3s, 0.5s; }
+        .snowflake:nth-of-type(7)  { left: 67%; font-size: 14px; animation-delay: 6s, 2s; }
+        .snowflake:nth-of-type(8)  { left: 77%; font-size: 20px; animation-delay: 1.5s, 1s; color: #94a3b8; }
+        .snowflake:nth-of-type(9)  { left: 86%; font-size: 16px; animation-delay: 4s, 0s; }
+        .snowflake:nth-of-type(10) { left: 94%; font-size: 22px; animation-delay: 8s, 1.5s; }
 
-    <div class="max-w-md w-full mx-auto bg-white min-h-screen shadow-md flex flex-col justify-between">
+        /* Guirnalda de bombillas de colores parpadeantes */
+        .light-rope {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 8px;
+            border-top: 2px solid #047857;
+            overflow: hidden;
+        }
+        .bulb {
+            width: 8px;
+            height: 12px;
+            border-radius: 50%;
+            margin-top: -1px;
+            position: relative;
+            animation-duration: 1.6s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+        .bulb::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background: #1f2937;
+            border-radius: 1px;
+        }
+        .bulb-red   { background: #ef4444; box-shadow: 0 2px 8px #ef4444; animation-name: glow-red; }
+        .bulb-gold  { background: #facc15; box-shadow: 0 2px 8px #facc15; animation-name: glow-gold; animation-delay: 0.4s; }
+        .bulb-blue  { background: #38bdf8; box-shadow: 0 2px 8px #38bdf8; animation-name: glow-blue; animation-delay: 0.8s; }
+        .bulb-green { background: #4ade80; box-shadow: 0 2px 8px #4ade80; animation-name: glow-green; animation-delay: 1.2s; }
+
+        @keyframes glow-red   { 0% { opacity: 0.35; box-shadow: none; } 100% { opacity: 1; box-shadow: 0 2px 10px #ef4444; } }
+        @keyframes glow-gold  { 0% { opacity: 0.35; box-shadow: none; } 100% { opacity: 1; box-shadow: 0 2px 10px #facc15; } }
+        @keyframes glow-blue  { 0% { opacity: 0.35; box-shadow: none; } 100% { opacity: 1; box-shadow: 0 2px 10px #38bdf8; } }
+        @keyframes glow-green { 0% { opacity: 0.35; box-shadow: none; } 100% { opacity: 1; box-shadow: 0 2px 10px #4ade80; } }
+    </style>
+</head>
+<body class="bg-slate-200 font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- Copos de nieve -->
+    <div aria-hidden="true">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+    </div>
+
+    <div class="max-w-md w-full mx-auto bg-white min-h-screen shadow-xl flex flex-col justify-between relative z-10">
         
-        <header class="bg-emerald-900 text-white p-6 text-center shadow-lg border-b-4 border-amber-500">
-            <h1 class="text-2xl font-bold tracking-wide">Mercadillo Navideño</h1>
+        <header class="bg-emerald-900 text-white pt-1 pb-6 px-6 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
+            <!-- Tira fina de bombillas de colores -->
+            <div class="light-rope mb-4" aria-hidden="true">
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-blue"></span>
+                <span class="bulb bulb-green"></span>
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-blue"></span>
+                <span class="bulb bulb-green"></span>
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-blue"></span>
+                <span class="bulb bulb-green"></span>
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+            </div>
+
+            <h1 class="text-2xl font-bold tracking-wide inline-flex items-center justify-center relative mt-1">
+                <span class="relative inline-block">
+                    <!-- Gorro de Papá Noel sobre la M -->
+                    <svg class="w-8 h-8 -top-5 -left-3.5 absolute transform -rotate-12 pointer-events-none drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 44C14 22 32 10 50 18C44 26 44 36 46 44H12Z" fill="#DC2626"/>
+                        <path d="M12 44C14 26 26 15 41 16C32 22 28 33 29 44H12Z" fill="#B91C1C"/>
+                        <rect x="8" y="41" width="42" height="10" rx="5" fill="#FFFFFF"/>
+                        <circle cx="52" cy="19" r="6" fill="#FFFFFF"/>
+                    </svg>
+                    M
+                </span>ercadillo Navideño
+            </h1>
             <p class="text-emerald-100 text-sm mt-1">Confirmación de Asistencia</p>
         </header>
 
@@ -51,7 +167,8 @@
 
                 <div class="flex justify-center pt-1">
                     <button type="button" onclick="crearTarjetaInvitado()" class="w-full border-2 border-dashed border-emerald-500 text-emerald-900 bg-emerald-50/70 font-bold p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors text-sm shadow-sm">
-                        <span>➕ Añadir Invitado</span>
+                        <span class="text-base">🎁</span>
+                        <span>Añadir Invitado</span>
                     </button>
                 </div>
 
