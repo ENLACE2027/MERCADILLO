@@ -24,7 +24,7 @@
                 </p>
             </div>
 
-            <form id="form-mercadillo" onsubmit="guardarDatosMercadillo(event)" class="space-y-6">
+            <form id="form-mercadillo" class="space-y-6">
                 
                 <!-- Datos del Titular -->
                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
@@ -42,7 +42,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">DNI / Documento</label>
-                        <input type="text" id="titular-dni" oninput="this.value = normalizarDni(this.value)" placeholder="Ej: 12345678Z" class="w-full p-3 text-sm border rounded-lg uppercase font-semibold focus:border-emerald-700 focus:outline-none bg-white">
+                        <input type="text" id="titular-dni" placeholder="Ej: 12345678Z" class="w-full p-3 text-sm border rounded-lg uppercase font-semibold focus:border-emerald-700 focus:outline-none bg-white">
                     </div>
                 </div>
 
@@ -50,7 +50,7 @@
                 <div id="lista-invitados" class="space-y-4"></div>
 
                 <div class="flex justify-center pt-1">
-                    <button type="button" onclick="crearTarjetaInvitado()" class="w-full border-2 border-dashed border-emerald-500 text-emerald-900 bg-emerald-50/70 font-bold p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors text-sm shadow-sm">
+                    <button type="button" id="btn-add-invitado" class="w-full border-2 border-dashed border-emerald-500 text-emerald-900 bg-emerald-50/70 font-bold p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors text-sm shadow-sm cursor-pointer">
                         <span>➕ Añadir Invitado</span>
                     </button>
                 </div>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-800 text-white font-bold p-4 rounded-xl shadow-lg text-lg hover:bg-emerald-900 transition-colors">
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold p-4 rounded-xl shadow-lg text-lg hover:bg-emerald-900 transition-colors cursor-pointer">
                     Confirmar Asistencia
                 </button>
             </form>
@@ -81,4 +81,159 @@
     </div>
 
     <script>
-        const SUPABASE_URL = "
+        const SUPABASE_URL = "https://yubjsjmcgkwvyuynevzx.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_WK9UE5CyR8mRr_-9xsTuDg_Vv1QFt45";
+        
+        let _supabase = null;
+        if (window.supabase) {
+            _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+
+        function normalizarDni(valor) {
+            return valor.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        }
+
+        document.getElementById('titular-dni').addEventListener('input', function() {
+            this.value = normalizarDni(this.value);
+        });
+
+        function reordenarTitulosVisuales() {
+            const tarjetas = document.querySelectorAll('.tarjeta-invitado');
+            tarjetas.forEach((card, index) => {
+                const titulo = card.querySelector('.titulo-invitado');
+                if (titulo) {
+                    titulo.innerText = `Invitado ${index + 1}`;
+                }
+            });
+        }
+
+        function crearTarjetaInvitado() {
+            const container = document.getElementById('lista-invitados');
+            const card = document.createElement('div');
+            
+            card.className = "p-4 rounded-xl border-2 shadow-sm relative space-y-3 tarjeta-invitado border-gray-200 bg-gray-50/60";
+
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b pb-2 mb-2 border-gray-200">
+                    <span class="titulo-invitado text-xs uppercase font-extrabold tracking-wider text-emerald-900">Invitado</span>
+                    <button type="button" class="btn-eliminar text-red-500 font-bold text-xs bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 hover:bg-red-100 transition-colors cursor-pointer">Eliminar</button>
+                </div>
+                
+                <div class="space-y-2.5">
+                    <input type="text" placeholder="Nombre del invitado" class="inv-nombre w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">
+                    <input type="text" placeholder="Apellidos del invitado" class="inv-apellidos w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">
+                    <input type="text" placeholder="DNI / Documento del invitado" class="inv-dni w-full p-3 text-sm border rounded-lg uppercase font-semibold focus:border-emerald-700 focus:outline-none bg-white">
+                </div>
+            `;
+
+            card.querySelector('.btn-eliminar').addEventListener('click', function() {
+                card.remove();
+                reordenarTitulosVisuales();
+            });
+
+            card.querySelector('.inv-dni').addEventListener('input', function() {
+                this.value = normalizarDni(this.value);
+            });
+            
+            container.appendChild(card);
+            reordenarTitulosVisuales();
+        }
+
+        document.getElementById('btn-add-invitado').addEventListener('click', crearTarjetaInvitado);
+
+        document.getElementById('form-mercadillo').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const checkLopd = document.getElementById('check-lopd');
+            if (!checkLopd.checked) {
+                Swal.fire('Requisito Legal', 'Debes aceptar la cláusula de protección de datos para continuar.', 'warning');
+                return;
+            }
+
+            const titularNombre = document.getElementById('titular-nombre').value.trim();
+            const titularApellidos = document.getElementById('titular-apellidos').value.trim();
+            const titularDni = normalizarDni(document.getElementById('titular-dni').value);
+
+            if (!titularNombre || !titularApellidos || !titularDni) {
+                Swal.fire('Datos incompletos', 'Por favor, rellena tu nombre, apellidos y DNI.', 'warning');
+                return;
+            }
+
+            const tarjetas = document.querySelectorAll('.tarjeta-invitado');
+            const listaInvitados = [];
+
+            for (let i = 0; i < tarjetas.length; i++) {
+                const card = tarjetas[i];
+                const nombre = card.querySelector('.inv-nombre').value.trim();
+                const apellidos = card.querySelector('.inv-apellidos').value.trim();
+                const dni = normalizarDni(card.querySelector('.inv-dni').value);
+
+                if (!nombre && !apellidos && !dni) {
+                    Swal.fire('Tarjeta vacía', `Has dejado vacía la tarjeta del Invitado ${i + 1}. Complétala o pulsa "Eliminar".`, 'warning');
+                    return;
+                }
+
+                if (!nombre || !apellidos || !dni) {
+                    Swal.fire('Faltan datos', `Completa nombre, apellidos y DNI del Invitado ${i + 1}.`, 'warning');
+                    return;
+                }
+
+                listaInvitados.push({
+                    titular_dni: titularDni,
+                    tipo: 'Invitado',
+                    nombre: nombre,
+                    apellidos: apellidos,
+                    dni: dni
+                });
+            }
+
+            if (!_supabase) {
+                Swal.fire('Error', 'No se pudo inicializar la conexión con el servidor.', 'error');
+                return;
+            }
+
+            Swal.fire({ title: 'Registrando asistencia...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+
+            try {
+                const { error: deleteError } = await _supabase
+                    .from('mercadillo')
+                    .delete()
+                    .eq('titular_dni', titularDni);
+                
+                if (deleteError) throw deleteError;
+
+                const registroTitular = {
+                    titular_dni: titularDni,
+                    tipo: 'Titular',
+                    nombre: titularNombre,
+                    apellidos: titularApellidos,
+                    dni: titularDni
+                };
+
+                const registrosFinales = [registroTitular, ...listaInvitados];
+
+                const { error: insertError } = await _supabase
+                    .from('mercadillo')
+                    .insert(registrosFinales);
+                
+                if (insertError) throw insertError;
+
+                const totalPersonas = registrosFinales.length;
+                Swal.fire({
+                    title: '¡Inscripción Confirmada!',
+                    text: `Se ha registrado correctamente tu asistencia (${totalPersonas} ${totalPersonas === 1 ? 'persona' : 'personas'} en total).`,
+                    icon: 'success',
+                    confirmButtonColor: '#065f46'
+                }).then(() => {
+                    document.getElementById('form-mercadillo').reset();
+                    document.getElementById('lista-invitados').innerHTML = '';
+                });
+
+            } catch (e) {
+                console.error(e);
+                Swal.fire('Error', 'No se pudo guardar el registro en el servidor. Inténtalo de nuevo.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
