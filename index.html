@@ -99,7 +99,7 @@
 
     <div class="max-w-md w-full mx-auto bg-white min-h-screen shadow-xl flex flex-col justify-between relative z-10">
         
-        <header class="bg-emerald-900 text-white pt-1 pb-4 px-4 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
+        <header class="bg-emerald-900 text-white pt-1 pb-0 px-0 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
             <!-- Tira fina de bombillas de colores -->
             <div class="light-rope mb-3" aria-hidden="true">
                 <span class="bulb bulb-red"></span>
@@ -118,19 +118,101 @@
                 <span class="bulb bulb-gold"></span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
-                <span class="relative inline-block">
-                    <!-- Gorro de Papá Noel encajado sobre la esquina superior de la M -->
-                    <svg class="w-9 h-9 -top-4 -left-3.5 absolute transform -rotate-[22deg] pointer-events-none drop-shadow-md z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M12 45C15 21 33 11 51 20C44 27 43 37 45 45H12Z" fill="#DC2626"/>
-                        <path d="M12 45C15 25 27 15 41 17C32 23 28 34 29 45H12Z" fill="#B91C1C"/>
-                        <rect x="7" y="42" width="42" height="10" rx="5" fill="#FFFFFF"/>
-                        <circle cx="52" cy="21" r="6" fill="#FFFFFF"/>
-                    </svg>
-                    M
-                </span>ERCADILLO NAVIDEÑO
-            </h1>
-            <p class="text-emerald-100 text-xs sm:text-sm mt-1 font-medium">Confirmación de Asistencia</p>
+            <div class="px-4">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
+                    <span class="relative inline-block">
+                        <!-- Gorro de Papá Noel encajado sobre la esquina superior de la M -->
+                        <svg class="w-9 h-9 -top-4 -left-3.5 absolute transform -rotate-[22deg] pointer-events-none drop-shadow-md z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 45C15 21 33 11 51 20C44 27 43 37 45 45H12Z" fill="#DC2626"/>
+                            <path d="M12 45C15 25 27 15 41 17C32 23 28 34 29 45H12Z" fill="#B91C1C"/>
+                            <rect x="7" y="42" width="42" height="10" rx="5" fill="#FFFFFF"/>
+                            <circle cx="52" cy="21" r="6" fill="#FFFFFF"/>
+                        </svg>
+                        M
+                    </span>ERCADILLO NAVIDEÑO
+                </h1>
+                <p class="text-emerald-100 text-xs sm:text-sm mt-1 font-medium">Confirmación de Asistencia</p>
+            </div>
+
+            <!-- Paisaje compacto: Palmeras y poblado de Belén al fondo (sin Reyes Magos) -->
+            <div class="w-full mt-1 pointer-events-none select-none" aria-hidden="true">
+                <svg class="w-full h-24 block" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Degradado cálido terracota/dorado para el poblado -->
+                        <linearGradient id="cityWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#D97706"/>
+                            <stop offset="100%" stop-color="#78350F"/>
+                        </linearGradient>
+                        <linearGradient id="cityShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#B45309"/>
+                            <stop offset="100%" stop-color="#451A03"/>
+                        </linearGradient>
+                        <!-- Copa de palmera frondosa reutilizable -->
+                        <g id="palmera-frondas">
+                            <path d="M0,0 C-18,-18 -42,-16 -56,-2 C-40,-8 -22,-7 -4,2 Z"/>
+                            <path d="M0,0 C-24,-8 -48,2 -58,20 C-42,10 -22,5 -3,3 Z"/>
+                            <path d="M0,0 C-16,10 -34,26 -38,44 C-26,30 -14,16 -1,4 Z"/>
+                            <path d="M0,0 C-10,-28 -28,-38 -44,-34 C-28,-28 -14,-18 -2,-1 Z"/>
+                            <path d="M0,0 C2,-30 -8,-46 -22,-50 C-12,-36 -4,-20 0,0 Z"/>
+                            <path d="M0,0 C14,-28 32,-38 48,-32 C32,-26 16,-16 2,-1 Z"/>
+                            <path d="M0,0 C20,-16 44,-14 58,2 C42,-6 22,-5 4,2 Z"/>
+                            <path d="M0,0 C24,-4 46,8 54,26 C38,14 20,7 3,3 Z"/>
+                            <path d="M0,0 C16,12 30,28 32,46 C22,30 12,16 1,4 Z"/>
+                        </g>
+                    </defs>
+
+                    <!-- POBLADO DE BELÉN (Derecha al fondo, cúpulas y torres cálidas) -->
+                    <g opacity="0.92">
+                        <!-- Torres y cúpulas lejanas -->
+                        <path d="M448,115 L448,92 Q458,80 468,92 L468,115 Z" fill="url(#cityShadow)"/>
+                        <path d="M472,115 L472,80 Q487,64 502,80 L502,115 Z" fill="url(#cityWarm)"/>
+                        <rect x="485" y="64" width="4" height="10" fill="#FDE68A"/>
+                        <!-- Torre central -->
+                        <rect x="504" y="58" width="12" height="58" fill="url(#cityShadow)"/>
+                        <path d="M503,58 Q510,46 517,58 Z" fill="#FDE68A"/>
+                        <rect x="509" y="44" width="2" height="7" fill="#FDE68A"/>
+                        <!-- Gran cúpula principal -->
+                        <path d="M516,115 L516,74 C516,52 552,52 552,74 L552,115 Z" fill="url(#cityWarm)"/>
+                        <path d="M534,115 L534,74 C534,52 552,52 552,74 L552,115 Z" fill="url(#cityShadow)" opacity="0.55"/>
+                        <!-- Cúpulas derechas -->
+                        <path d="M550,115 L550,84 Q566,68 582,84 L582,115 Z" fill="url(#cityWarm)"/>
+                        <path d="M578,115 L578,90 Q590,78 600,90 L600,115 Z" fill="url(#cityShadow)"/>
+                        <!-- Arcos y puertas en sombra oscura -->
+                        <path d="M481,115 L481,103 A5,5 0 0,1 491,103 L491,115 Z" fill="#291202"/>
+                        <path d="M526,115 L526,98 A8,8 0 0,1 542,98 L542,115 Z" fill="#291202"/>
+                        <path d="M560,115 L560,103 A5,5 0 0,1 570,103 L570,115 Z" fill="#291202"/>
+                    </g>
+
+                    <!-- PALMERA PEQUEÑA IZQUIERDA (Segundo plano) -->
+                    <g fill="#022C22" opacity="0.88">
+                        <path d="M24,118 Q26,100 23,84 L27,84 Q30,100 28,118 Z"/>
+                        <use href="#palmera-frondas" transform="translate(25, 84) scale(0.42)"/>
+                    </g>
+
+                    <!-- PALMERA GRANDE IZQUIERDA (Primer plano) -->
+                    <g fill="#011F18">
+                        <path d="M58,120 Q63,78 55,36 L62,36 Q70,78 65,120 Z"/>
+                        <use href="#palmera-frondas" transform="translate(58, 36) scale(0.95)"/>
+                    </g>
+
+                    <!-- PALMERA PEQUEÑA CENTRAL-IZQUIERDA (Brote junto al suelo) -->
+                    <g fill="#022C22" opacity="0.75">
+                        <path d="M98,120 Q99,108 97,98 L100,98 Q102,108 101,120 Z"/>
+                        <use href="#palmera-frondas" transform="translate(99, 98) scale(0.28)"/>
+                    </g>
+
+                    <!-- PALMERA GRANDE DERECHA (Delante del poblado) -->
+                    <g fill="#011F18">
+                        <path d="M556,118 Q552,84 558,48 L564,48 Q558,84 562,118 Z"/>
+                        <use href="#palmera-frondas" transform="translate(561, 48) scale(0.82)"/>
+                    </g>
+
+                    <!-- Suelo ondulado con textura de hierba -->
+                    <path d="M0,118 Q150,124 300,119 T600,113 L600,130 L0,130 Z" fill="#011F18"/>
+                    <path d="M0,118 L4,114 L7,118 L11,113 L14,118 L19,114 L22,118 L27,113 L31,118 L36,114 L40,118 L45,114 L49,119 L55,114 L60,119 L66,115 L72,119 L78,115 L84,120 L90,115 L96,120 L102,116 L108,120 L114,116 L120,121 L126,116 L132,121 L138,117 L144,121 L150,117 L156,121 L162,117 L168,121 L174,117 L180,121 L186,117 L192,121 L198,117 L204,121 L210,117 L216,121 L222,116 L228,121 L234,116 L240,120 L246,116 L252,120 L258,116 L264,120 L270,115 L276,120 L282,115 L288,119 L294,115 L300,119 L306,115 L312,119 L318,114 L324,119 L330,114 L336,118 L342,114 L348,118 L354,113 L360,118 L366,113 L372,117 L378,113 L384,117 L390,112 L396,117 L402,112 L408,116 L414,112 L420,116 L426,111 L432,116 L438,111 L444,115 L450,111 L456,115 L462,110 L468,115 L474,110 L480,114 L486,110 L492,114 L498,109 L504,114 L510,109 L516,113 L522,109 L528,113 L534,108 L540,113 L546,108 L552,113 L558,108 L564,113 L570,108 L576,113 L582,108 L588,113 L594,108 L600,113" fill="#011F18"/>
+                </svg>
+            </div>
         </header>
 
         <div class="p-6 flex-grow space-y-6">
