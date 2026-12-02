@@ -134,74 +134,114 @@
                 <p class="text-emerald-100 text-sm mt-2 font-medium">Confirmación de Asistencia</p>
             </div>
 
-            <!-- Silueta de los Tres Reyes Magos y Estrella Fugaz -->
+            <!-- Escena panorámica: Palmeras, caravana hacia Belén y ciudad al fondo -->
             <div class="w-full mt-2 pointer-events-none select-none" aria-hidden="true">
-                <svg class="w-full h-36 block" viewBox="0 0 540 165" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Estrellitas dispersas en el cielo -->
-                    <g fill="#FDE68A" opacity="0.65">
-                        <circle cx="52" cy="22" r="1.4"/>
-                        <polygon points="88,16 89.5,20 94,20 90.5,22.5 92,26.5 88,24 84,26.5 85.5,22.5 82,20 86.5,20"/>
-                        <circle cx="132" cy="30" r="1.6"/>
-                        <polygon points="168,14 169.2,17.5 173,17.5 170,19.8 171,23.5 168,21.2 165,23.5 166,19.8 163,17.5 166.8,17.5"/>
-                        <circle cx="385" cy="24" r="1.5"/>
-                        <polygon points="425,18 426.5,22 431,22 427.5,24.5 429,28.5 425,26 421,28.5 422.5,24.5 419,22 423.5,22"/>
-                        <circle cx="468" cy="34" r="1.6"/>
-                        <polygon points="495,14 496.2,17.5 500,17.5 497,19.8 498,23.5 495,21.2 492,23.5 493,19.8 490,17.5 493.8,17.5"/>
+                <svg class="w-full h-36 block" viewBox="0 0 600 175" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Degradado cálido terracota/dorado para la ciudad al fondo -->
+                        <linearGradient id="cityWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#D97706"/>
+                            <stop offset="100%" stop-color="#78350F"/>
+                        </linearGradient>
+                        <linearGradient id="cityShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#B45309"/>
+                            <stop offset="100%" stop-color="#451A03"/>
+                        </linearGradient>
+                        <!-- Copa de palmera frondosa reutilizable -->
+                        <g id="palmera-frondas">
+                            <path d="M0,0 C-18,-18 -42,-16 -56,-2 C-40,-8 -22,-7 -4,2 Z"/>
+                            <path d="M0,0 C-24,-8 -48,2 -58,20 C-42,10 -22,5 -3,3 Z"/>
+                            <path d="M0,0 C-16,10 -34,26 -38,44 C-26,30 -14,16 -1,4 Z"/>
+                            <path d="M0,0 C-10,-28 -28,-38 -44,-34 C-28,-28 -14,-18 -2,-1 Z"/>
+                            <path d="M0,0 C2,-30 -8,-46 -22,-50 C-12,-36 -4,-20 0,0 Z"/>
+                            <path d="M0,0 C14,-28 32,-38 48,-32 C32,-26 16,-16 2,-1 Z"/>
+                            <path d="M0,0 C20,-16 44,-14 58,2 C42,-6 22,-5 4,2 Z"/>
+                            <path d="M0,0 C24,-4 46,8 54,26 C38,14 20,7 3,3 Z"/>
+                            <path d="M0,0 C16,12 30,28 32,46 C22,30 12,16 1,4 Z"/>
+                        </g>
+                    </defs>
+
+                    <!-- CIUDAD DE BELÉN (Derecha al fondo, cúpulas y torres cálidas) -->
+                    <g opacity="0.92">
+                        <!-- Torres y cúpulas lejanas -->
+                        <path d="M452,155 L452,130 Q462,118 472,130 L472,155 Z" fill="url(#cityShadow)"/>
+                        <path d="M475,155 L475,118 Q490,102 505,118 L505,155 Z" fill="url(#cityWarm)"/>
+                        <rect x="488" y="102" width="4" height="10" fill="#FDE68A"/>
+                        <!-- Minarete / Torre central -->
+                        <rect x="506" y="96" width="12" height="60" fill="url(#cityShadow)"/>
+                        <path d="M505,96 Q512,84 519,96 Z" fill="#FDE68A"/>
+                        <rect x="511" y="82" width="2" height="7" fill="#FDE68A"/>
+                        <!-- Gran cúpula principal -->
+                        <path d="M518,155 L518,112 C518,90 554,90 554,112 L554,155 Z" fill="url(#cityWarm)"/>
+                        <path d="M536,155 L536,112 C536,90 554,90 554,112 L554,155 Z" fill="url(#cityShadow)" opacity="0.55"/>
+                        <!-- Cúpulas derechas -->
+                        <path d="M552,155 L552,122 Q568,106 584,122 L584,155 Z" fill="url(#cityWarm)"/>
+                        <path d="M578,155 L578,128 Q590,116 600,128 L600,155 Z" fill="url(#cityShadow)"/>
+                        <!-- Arcos y puertas en sombra oscura -->
+                        <path d="M484,155 L484,143 A5,5 0 0,1 494,143 L494,155 Z" fill="#291202"/>
+                        <path d="M528,155 L528,138 A8,8 0 0,1 544,138 L544,155 Z" fill="#291202"/>
+                        <path d="M562,155 L562,143 A5,5 0 0,1 572,143 L572,155 Z" fill="#291202"/>
                     </g>
 
-                    <!-- Estrella de Belén fugaz con estela curva -->
-                    <g fill="#FCD34D" opacity="0.92">
-                        <path d="M196,35 C225,15 268,15 304,23 L298,17 L308,21 L312,11 L315,21 L326,18 L317,25 L327,33 L315,29 L311,39 L308,29 L298,34 L304,27 C266,24 234,31 206,46 L213,38 L195,43 L206,34 L192,35 Z"/>
+                    <!-- PALMERA PEQUEÑA IZQUIERDA (Segundo plano) -->
+                    <g fill="#022C22" opacity="0.88">
+                        <path d="M24,160 Q26,138 23,120 L27,120 Q30,138 28,160 Z"/>
+                        <use href="#palmera-frondas" transform="translate(25, 120) scale(0.45)"/>
                     </g>
 
-                    <!-- REY MAGO 1: Melchor (Izquierda - Corona de picos y barba) -->
-                    <g fill="#022C22" opacity="0.92">
-                        <!-- Camello 1 -->
-                        <path d="M56,115 C53,121 54,129 61,134 L55,158 L61,158 L66,138 L69,158 L74,158 L71,136 C78,137 86,136 93,134 L103,158 L108,158 L100,136 L109,158 L114,158 L103,131 C109,129 114,126 118,124 C126,121 131,113 134,104 C136,100 139,98 143,99 L151,100 C154,100 155,97 154,95 C152,93 148,92 144,91 L142,88 L139,90 C135,91 131,94 128,101 C124,111 119,116 112,116 C106,116 101,110 95,107 C85,103 73,104 63,110 C59,112 57,113 56,115 Z"/>
-                        <!-- Cola Camello 1 -->
-                        <path d="M56,115 C51,121 49,128 50,136" stroke="#022C22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                        <!-- Riendas Camello 1 -->
-                        <path d="M107,99 C118,104 129,105 139,99" stroke="#022C22" stroke-width="1.3" fill="none"/>
-                        <!-- Jinete 1 (Melchor) -->
-                        <path d="M72,107 C71,96 73,83 78,76 C81,73 86,73 90,77 L97,91 L107,97 L105,101 L93,97 L92,108 Z"/>
-                        <!-- Cabeza, barba y corona de picos -->
-                        <path d="M80,75 C79,70 81,65 86,65 C90,65 92,69 91,73 L93,76 L90,78 C88,80 84,79 80,75 Z"/>
-                        <polygon points="80,66 80,60 83,63 86,59 89,63 92,60 91,66"/>
+                    <!-- PALMERA GRANDE IZQUIERDA (Primer plano) -->
+                    <g fill="#011F18">
+                        <path d="M58,162 Q63,115 55,66 L62,66 Q70,115 65,162 Z"/>
+                        <use href="#palmera-frondas" transform="translate(58, 66) scale(1.05)"/>
                     </g>
 
-                    <!-- REY MAGO 2: Gaspar (Centro - Corona real) -->
-                    <g fill="#022C22" opacity="0.95">
-                        <!-- Camello 2 -->
-                        <path d="M210,117 C207,123 208,131 215,136 L209,158 L215,158 L220,139 L223,158 L228,158 L225,137 C232,138 240,137 247,135 L257,158 L262,158 L254,137 L263,158 L268,158 L257,132 C263,130 268,127 272,125 C280,122 285,114 288,105 C290,101 293,99 297,100 L305,101 C308,101 309,98 308,96 C306,94 302,93 298,92 L296,89 L293,91 C289,92 285,95 282,102 C278,112 273,117 266,117 C260,117 255,111 249,108 C239,104 227,105 217,111 C213,113 211,115 210,117 Z"/>
-                        <!-- Cola Camello 2 -->
-                        <path d="M210,117 C205,123 203,130 204,138" stroke="#022C22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                        <!-- Riendas Camello 2 -->
-                        <path d="M261,101 C272,106 283,106 293,100" stroke="#022C22" stroke-width="1.3" fill="none"/>
-                        <!-- Jinete 2 (Gaspar) -->
-                        <path d="M225,109 C224,97 227,84 233,77 C237,74 242,74 246,78 L253,92 L262,99 L260,103 L248,98 L247,109 Z"/>
-                        <!-- Cabeza, barba corta y corona real -->
-                        <path d="M235,76 C234,71 236,66 241,66 C245,66 247,70 246,74 L248,77 L245,79 C243,80 239,79 235,76 Z"/>
-                        <path d="M234,67 L234,62 L238,63 L241,60 L244,63 L248,62 L247,67 Z"/>
+                    <!-- PALMERA GRANDE DERECHA (Delante de la ciudad) -->
+                    <g fill="#011F18">
+                        <path d="M556,160 Q552,122 558,82 L564,82 Q558,122 562,160 Z"/>
+                        <use href="#palmera-frondas" transform="translate(561, 82) scale(0.88)"/>
                     </g>
 
-                    <!-- REY MAGO 3: Baltasar (Derecha - Turbante con pluma y postura erguida) -->
-                    <g fill="#022C22" opacity="0.98">
-                        <!-- Camello 3 -->
-                        <path d="M366,115 C363,121 364,129 371,134 L365,158 L371,158 L376,138 L379,158 L384,158 L381,136 C388,137 396,136 403,134 L413,158 L418,158 L410,136 L419,158 L424,158 L413,131 C419,129 424,126 428,124 C436,121 441,113 444,104 C446,100 449,98 453,99 L461,100 C464,100 465,97 464,95 C462,93 458,92 454,91 L452,88 L449,90 C445,91 441,94 438,101 C434,111 429,116 422,116 C416,116 411,110 405,107 C395,103 383,104 373,110 C369,112 367,113 366,115 Z"/>
-                        <!-- Cola Camello 3 -->
-                        <path d="M366,115 C361,121 359,128 360,136" stroke="#022C22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                        <!-- Riendas Camello 3 -->
-                        <path d="M417,99 C428,104 439,105 449,99" stroke="#022C22" stroke-width="1.3" fill="none"/>
-                        <!-- Jinete 3 (Baltasar) -->
-                        <path d="M380,108 C379,95 383,81 389,74 C393,71 398,71 401,75 L407,90 L417,97 L415,101 L403,96 L402,108 Z"/>
-                        <!-- Cabeza con turbante y pluma -->
-                        <circle cx="396" cy="68" r="5" fill="#022C22"/>
-                        <path d="M389,67 C388,61 393,56 399,57 C403,58 405,62 403,66 C399,67 393,67 389,67 Z"/>
-                        <path d="M396,57 C395,51 391,48 386,49 C389,52 392,54 394,57 Z"/>
+                    <!-- CARAVANA DE LOS TRES REYES MAGOS -->
+                    <!-- Rey 1 (Izquierda - Corona de picos) -->
+                    <g fill="#011F18">
+                        <!-- Camello -->
+                        <path d="M134,131 C131,137 132,144 139,148 L128,166 L133,166 L143,150 L145,166 L149,166 L147,149 C154,150 161,149 167,147 L179,166 L184,166 L173,148 L184,166 L189,166 L176,144 C181,142 186,140 190,138 C197,135 201,128 204,120 C206,117 208,115 212,116 L219,117 C221,117 222,114 221,112 C219,110 216,110 212,109 L210,106 L208,108 C204,109 201,112 198,118 C195,126 190,131 184,131 C179,131 174,126 169,123 C160,119 149,120 140,126 C137,128 135,129 134,131 Z"/>
+                        <path d="M134,131 C129,136 127,142 128,149" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M179,116 C189,120 199,121 208,116" stroke="#011F18" stroke-width="1.1" fill="none"/>
+                        <!-- Jinete con corona -->
+                        <path d="M148,123 C147,113 149,102 154,96 C157,93 161,93 164,97 L170,109 L179,114 L177,118 L167,114 L166,124 Z"/>
+                        <path d="M155,95 C154,91 156,87 160,87 C164,87 166,90 165,94 L167,96 L164,98 C162,99 158,98 155,95 Z"/>
+                        <polygon points="155,88 155,83 158,85.5 160.5,82 163,85.5 166,83 165,88"/>
                     </g>
 
-                    <!-- Suelo sutil bajo las patas de los camellos -->
-                    <rect x="0" y="157" width="540" height="8" fill="#022C22" opacity="0.96"/>
+                    <!-- Rey 2 (Centro - Ofrenda en mano) -->
+                    <g fill="#011F18">
+                        <!-- Camello -->
+                        <path d="M222,132 C219,138 220,145 227,149 L216,166 L221,166 L231,151 L233,166 L237,166 L235,150 C242,151 249,150 255,148 L267,166 L272,166 L261,149 L272,166 L277,166 L264,145 C269,143 274,141 278,139 C285,136 289,129 292,121 C294,118 296,116 300,117 L307,118 C309,118 310,115 309,113 C307,111 304,111 300,110 L298,107 L296,109 C292,110 289,113 286,119 C283,127 278,132 272,132 C267,132 262,127 257,124 C248,120 237,121 228,127 C225,129 223,130 222,132 Z"/>
+                        <path d="M222,132 C217,137 215,143 216,150" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M267,117 C277,121 287,122 296,117" stroke="#011F18" stroke-width="1.1" fill="none"/>
+                        <!-- Jinete con manto y cofre -->
+                        <path d="M236,124 C235,114 238,103 243,97 C246,94 250,94 253,98 L258,109 L266,110 L266,115 L255,116 L254,125 Z"/>
+                        <path d="M244,96 C243,91 245,87 249,87 C253,87 255,91 254,95 L256,97 L253,99 C251,100 247,99 244,96 Z"/>
+                        <path d="M244,88 L245,84 L249,85 L253,84 L254,88 Z"/>
+                    </g>
+
+                    <!-- Rey 3 (Derecha - Señalando hacia Belén) -->
+                    <g fill="#011F18">
+                        <!-- Camello -->
+                        <path d="M312,130 C309,136 310,143 317,147 L306,166 L311,166 L321,149 L323,166 L327,166 L325,148 C332,149 339,148 345,146 L357,166 L362,166 L351,147 L362,166 L367,166 L354,143 C359,141 364,139 368,137 C375,134 379,127 382,119 C384,116 386,114 390,115 L397,116 C399,116 400,113 399,111 C397,109 394,109 390,108 L388,105 L386,107 C382,108 379,111 376,117 C373,125 368,130 362,130 C357,130 352,125 347,122 C338,118 327,119 318,125 C315,127 313,128 312,130 Z"/>
+                        <path d="M312,130 C307,135 305,141 306,148" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M357,115 C367,119 377,120 386,115" stroke="#011F18" stroke-width="1.1" fill="none"/>
+                        <!-- Jinete con brazo extendido hacia la ciudad -->
+                        <path d="M326,122 C325,112 328,101 333,95 C336,92 340,92 343,96 L348,104 L360,101 L361,105 L347,110 L344,123 Z"/>
+                        <circle cx="339" cy="89" r="4.2"/>
+                        <path d="M334,88 C334,83 338,80 342,81 C345,82 346,85 344,88 Z"/>
+                    </g>
+
+                    <!-- Suelo ondulado con textura de hierba -->
+                    <path d="M0,162 Q150,168 300,163 T600,157 L600,175 L0,175 Z" fill="#011F18"/>
+                    <path d="M0,162 L4,158 L7,162 L11,157 L14,162 L19,158 L22,162 L27,157 L31,162 L36,158 L40,162 L45,158 L49,163 L55,158 L60,163 L66,159 L72,163 L78,159 L84,164 L90,159 L96,164 L102,160 L108,164 L114,160 L120,165 L126,160 L132,165 L138,161 L144,165 L150,161 L156,165 L162,161 L168,165 L174,161 L180,165 L186,161 L192,165 L198,161 L204,165 L210,161 L216,165 L222,160 L228,165 L234,160 L240,164 L246,160 L252,164 L258,160 L264,164 L270,159 L276,164 L282,159 L288,163 L294,159 L300,163 L306,159 L312,163 L318,158 L324,163 L330,158 L336,162 L342,158 L348,162 L354,157 L360,162 L366,157 L372,161 L378,157 L384,161 L390,156 L396,161 L402,156 L408,160 L414,156 L420,160 L426,155 L432,160 L438,155 L444,159 L450,155 L456,159 L462,154 L468,159 L474,154 L480,158 L486,154 L492,158 L498,153 L504,158 L510,153 L516,157 L522,153 L528,157 L534,152 L540,157 L546,152 L552,157 L558,152 L564,157 L570,152 L576,157 L582,152 L588,157 L594,152 L600,157" fill="#011F18"/>
                 </svg>
             </div>
         </header>
