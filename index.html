@@ -121,12 +121,12 @@
             <div class="px-4">
                 <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
                     <span class="relative inline-block">
-                        <!-- Gorro de Papá Noel grande sobre la M -->
-                        <svg class="w-11 h-11 -top-7 -left-4 absolute transform -rotate-12 pointer-events-none drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M12 44C14 22 32 10 50 18C44 26 44 36 46 44H12Z" fill="#DC2626"/>
-                            <path d="M12 44C14 26 26 15 41 16C32 22 28 33 29 44H12Z" fill="#B91C1C"/>
-                            <rect x="8" y="41" width="42" height="10" rx="5" fill="#FFFFFF"/>
-                            <circle cx="52" cy="19" r="6.5" fill="#FFFFFF"/>
+                        <!-- Gorro de Papá Noel encajado sobre la esquina superior de la M -->
+                        <svg class="w-10 h-10 -top-4 -left-3.5 absolute transform -rotate-[22deg] pointer-events-none drop-shadow-md z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 45C15 21 33 11 51 20C44 27 43 37 45 45H12Z" fill="#DC2626"/>
+                            <path d="M12 45C15 25 27 15 41 17C32 23 28 34 29 45H12Z" fill="#B91C1C"/>
+                            <rect x="7" y="42" width="42" height="10" rx="5" fill="#FFFFFF"/>
+                            <circle cx="52" cy="21" r="6" fill="#FFFFFF"/>
                         </svg>
                         M
                     </span>ERCADILLO<br>NAVIDEÑO
@@ -134,59 +134,49 @@
                 <p class="text-emerald-100 text-sm mt-2 font-medium">Confirmación de Asistencia</p>
             </div>
 
-            <!-- Silueta en sombra de los Tres Reyes Magos y la Estrella de Belén -->
-            <div class="w-full mt-3 pointer-events-none select-none" aria-hidden="true">
-                <svg class="w-full h-24 block" viewBox="0 0 420 95" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Resplandor suave en el horizonte -->
+            <!-- Silueta estilizada de los Tres Reyes Magos en camello y Estrella de Belén -->
+            <div class="w-full mt-2 pointer-events-none select-none" aria-hidden="true">
+                <svg class="w-full h-28 block" viewBox="0 0 420 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <radialGradient id="starGlow" cx="84%" cy="22%" r="35%">
+                        <radialGradient id="starGlow" cx="84%" cy="22%" r="38%">
                             <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.35"/>
                             <stop offset="100%" stop-color="#064E3B" stop-opacity="0"/>
                         </radialGradient>
+                        <!-- Definición limpia de un Rey Mago montado en camello estilizado -->
+                        <g id="rey-camello">
+                            <!-- Patas largas y esbeltas -->
+                            <path d="M22,52 L19,76 L21.5,76 L25,54 M27,53 L29,76 L31.5,76 L30,53 M43,52 L41,76 L43.5,76 L46,53 M48,51 L52,76 L54.5,76 L51,50" fill="currentColor"/>
+                            <!-- Cuerpo, joroba, cuello largo curvado y cabeza del camello -->
+                            <path d="M17,44 Q14,49 18,53 Q28,56 46,53 Q53,51 56,43 Q60,34 63,31 L68,31 Q71,30 70,27 L64,26 Q60,26 57,33 Q54,40 49,40 Q43,29 36,29 Q29,29 24,39 Q18,39 17,44 Z" fill="currentColor"/>
+                            <!-- Cola -->
+                            <path d="M17,43 Q12,48 13,55" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                            <!-- Rey Mago con capa al viento -->
+                            <path d="M32,31 Q24,33 21,39 Q29,38 35,34 Z" fill="currentColor"/>
+                            <path d="M33,31 L34,18 L39,18 L40,31 Z" fill="currentColor"/>
+                            <!-- Cabeza y corona -->
+                            <circle cx="36.5" cy="14.5" r="2.6" fill="currentColor"/>
+                            <polygon points="34,12 35,9 36.5,11.2 38,9 39,12" fill="currentColor"/>
+                        </g>
                     </defs>
-                    <rect width="420" height="95" fill="url(#starGlow)"/>
+
+                    <rect width="420" height="110" fill="url(#starGlow)"/>
 
                     <!-- Estrella de Belén -->
-                    <g fill="#FCD34D" opacity="0.9">
-                        <polygon points="355,6 357.5,15 367,17.5 357.5,20 355,29 352.5,20 343,17.5 352.5,15"/>
-                        <path d="M352,18 L322,30 L353,19 Z" opacity="0.5"/>
+                    <g fill="#FCD34D" opacity="0.92">
+                        <polygon points="355,8 357.5,17 367,19.5 357.5,22 355,31 352.5,22 343,19.5 352.5,17"/>
+                        <path d="M352,20 L315,34 L353,21.5 Z" opacity="0.45"/>
                     </g>
 
-                    <!-- Dunas de fondo más claras -->
-                    <path d="M0,72 Q120,56 240,68 T420,62 L420,95 L0,95 Z" fill="#047857" opacity="0.55"/>
+                    <!-- Duna trasera suave -->
+                    <path d="M0,84 Q125,68 250,80 T420,74 L420,110 L0,110 Z" fill="#047857" opacity="0.5"/>
 
-                    <!-- Rey Mago 1 (Izquierda) -->
-                    <g fill="#022C22" opacity="0.88" transform="translate(88, 30)">
-                        <!-- Camello -->
-                        <path d="M8,36 L10,50 L13,50 L13,38 L24,38 L25,50 L28,50 L28,36 Q33,34 35,28 L39,25 Q41,23 39,21 L35,22 Q32,26 28,27 Q23,20 18,20 Q13,20 10,27 Q5,28 4,34 L6,36 Z"/>
-                        <!-- Jinete con corona -->
-                        <path d="M16,20 L16,12 L21,12 L22,20 Z"/>
-                        <circle cx="18.5" cy="9.5" r="2.3"/>
-                        <polygon points="16.5,7.5 17.5,5 18.5,7 19.5,5 20.5,7.5"/>
-                    </g>
+                    <!-- Los Tres Reyes Magos en caravana -->
+                    <use href="#rey-camello" x="68"  y="16" transform="scale(0.92)" color="#022C22" opacity="0.86"/>
+                    <use href="#rey-camello" x="152" y="11" transform="scale(0.98)" color="#022C22" opacity="0.92"/>
+                    <use href="#rey-camello" x="236" y="14" transform="scale(0.95)" color="#022C22" opacity="0.95"/>
 
-                    <!-- Rey Mago 2 (Centro) -->
-                    <g fill="#022C22" opacity="0.92" transform="translate(168, 25)">
-                        <!-- Camello -->
-                        <path d="M8,38 L10,53 L13,53 L13,40 L25,40 L26,53 L29,53 L29,38 Q35,35 37,29 L41,26 Q43,24 41,22 L37,23 Q33,27 29,28 Q24,20 18.5,20 Q13,20 10,28 Q5,29 4,35 L6,38 Z"/>
-                        <!-- Jinete con corona -->
-                        <path d="M16,20 L16,11 L21.5,11 L22.5,20 Z"/>
-                        <circle cx="18.8" cy="8.5" r="2.4"/>
-                        <polygon points="16.8,6.5 17.8,4 18.8,6 19.8,4 20.8,6.5"/>
-                    </g>
-
-                    <!-- Rey Mago 3 (Derecha, mirando hacia la estrella) -->
-                    <g fill="#022C22" opacity="0.95" transform="translate(248, 28)">
-                        <!-- Camello -->
-                        <path d="M8,36 L10,51 L13,51 L13,38 L24,38 L25,51 L28,51 L28,36 Q33,34 35,28 L39,25 Q41,23 39,21 L35,22 Q32,26 28,27 Q23,20 18,20 Q13,20 10,27 Q5,28 4,34 L6,36 Z"/>
-                        <!-- Jinete con corona -->
-                        <path d="M16,20 L16,12 L21,12 L22,20 Z"/>
-                        <circle cx="18.5" cy="9.5" r="2.3"/>
-                        <polygon points="16.5,7.5 17.5,5 18.5,7 19.5,5 20.5,7.5"/>
-                    </g>
-
-                    <!-- Duna delantera en sombra oscura donde pisan -->
-                    <path d="M0,78 Q110,68 220,76 T420,72 L420,95 L0,95 Z" fill="#022C22" opacity="0.92"/>
+                    <!-- Duna delantera donde pisan los camellos -->
+                    <path d="M0,88 Q115,78 230,86 T420,82 L420,110 L0,110 Z" fill="#022C22" opacity="0.94"/>
                 </svg>
             </div>
         </header>
