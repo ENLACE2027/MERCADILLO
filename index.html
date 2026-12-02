@@ -138,7 +138,6 @@
             <div class="w-full mt-1 pointer-events-none select-none" aria-hidden="true">
                 <svg class="w-full h-24 block" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <!-- Degradado cálido terracota/dorado para el poblado -->
                         <linearGradient id="cityWarm" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FDE68A"/>
                             <stop offset="50%" stop-color="#D97706"/>
@@ -148,7 +147,6 @@
                             <stop offset="0%" stop-color="#B45309"/>
                             <stop offset="100%" stop-color="#451A03"/>
                         </linearGradient>
-                        <!-- Copa de palmera frondosa reutilizable -->
                         <g id="palmera-frondas">
                             <path d="M0,0 C-18,-18 -42,-16 -56,-2 C-40,-8 -22,-7 -4,2 Z"/>
                             <path d="M0,0 C-24,-8 -48,2 -58,20 C-42,10 -22,5 -3,3 Z"/>
@@ -162,47 +160,36 @@
                         </g>
                     </defs>
 
-                    <!-- POBLADO DE BELÉN (Derecha al fondo, cúpulas y torres cálidas) -->
+                    <!-- POBLADO DE BELÉN -->
                     <g opacity="0.92">
-                        <!-- Torres y cúpulas lejanas -->
                         <path d="M448,115 L448,92 Q458,80 468,92 L468,115 Z" fill="url(#cityShadow)"/>
                         <path d="M472,115 L472,80 Q487,64 502,80 L502,115 Z" fill="url(#cityWarm)"/>
                         <rect x="485" y="64" width="4" height="10" fill="#FDE68A"/>
-                        <!-- Torre central -->
                         <rect x="504" y="58" width="12" height="58" fill="url(#cityShadow)"/>
                         <path d="M503,58 Q510,46 517,58 Z" fill="#FDE68A"/>
                         <rect x="509" y="44" width="2" height="7" fill="#FDE68A"/>
-                        <!-- Gran cúpula principal -->
                         <path d="M516,115 L516,74 C516,52 552,52 552,74 L552,115 Z" fill="url(#cityWarm)"/>
                         <path d="M534,115 L534,74 C534,52 552,52 552,74 L552,115 Z" fill="url(#cityShadow)" opacity="0.55"/>
-                        <!-- Cúpulas derechas -->
                         <path d="M550,115 L550,84 Q566,68 582,84 L582,115 Z" fill="url(#cityWarm)"/>
                         <path d="M578,115 L578,90 Q590,78 600,90 L600,115 Z" fill="url(#cityShadow)"/>
-                        <!-- Arcos y puertas en sombra oscura -->
                         <path d="M481,115 L481,103 A5,5 0 0,1 491,103 L491,115 Z" fill="#291202"/>
                         <path d="M526,115 L526,98 A8,8 0 0,1 542,98 L542,115 Z" fill="#291202"/>
                         <path d="M560,115 L560,103 A5,5 0 0,1 570,103 L570,115 Z" fill="#291202"/>
                     </g>
 
-                    <!-- PALMERA PEQUEÑA IZQUIERDA (Segundo plano) -->
+                    <!-- PALMERAS -->
                     <g fill="#022C22" opacity="0.88">
                         <path d="M24,118 Q26,100 23,84 L27,84 Q30,100 28,118 Z"/>
                         <use href="#palmera-frondas" transform="translate(25, 84) scale(0.42)"/>
                     </g>
-
-                    <!-- PALMERA GRANDE IZQUIERDA (Primer plano) -->
                     <g fill="#011F18">
                         <path d="M58,120 Q63,78 55,36 L62,36 Q70,78 65,120 Z"/>
                         <use href="#palmera-frondas" transform="translate(58, 36) scale(0.95)"/>
                     </g>
-
-                    <!-- PALMERA PEQUEÑA CENTRAL-IZQUIERDA (Brote junto al suelo) -->
                     <g fill="#022C22" opacity="0.75">
                         <path d="M98,120 Q99,108 97,98 L100,98 Q102,108 101,120 Z"/>
                         <use href="#palmera-frondas" transform="translate(99, 98) scale(0.28)"/>
                     </g>
-
-                    <!-- PALMERA GRANDE DERECHA (Delante del poblado) -->
                     <g fill="#011F18">
                         <path d="M556,118 Q552,84 558,48 L564,48 Q558,84 562,118 Z"/>
                         <use href="#palmera-frondas" transform="translate(561, 48) scale(0.82)"/>
@@ -366,8 +353,6 @@
                 }
 
                 listaInvitados.push({
-                    titular_dni: titularDni,
-                    tipo: 'Invitado',
                     nombre: nombre,
                     apellidos: apellidos,
                     dni: dni
@@ -377,60 +362,20 @@
             Swal.fire({ title: 'Registrando asistencia...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
 
             try {
-                // 1. Consultamos los registros que ya existen para este titular sin borrar nada
-                const { data: existentes, error: selectError } = await _supabase
-                    .from('mercadillo')
-                    .select('tipo, nombre, apellidos, dni')
-                    .eq('titular_dni', titularDni);
+                const { data: todos, error: rpcError } = await _supabase.rpc('registrar_asistencia_mercadillo', {
+                    p_titular_dni: titularDni,
+                    p_titular_nombre: titularNombre,
+                    p_titular_apellidos: titularApellidos,
+                    p_invitados: listaInvitados
+                });
 
-                if (selectError) throw selectError;
+                if (rpcError) throw rpcError;
 
-                const registrosAInsertar = [];
-
-                // 2. Si el titular no estaba registrado aún, lo añadimos
-                const yaExisteTitular = (existentes || []).some(r => r.tipo === 'Titular');
-                if (!yaExisteTitular) {
-                    registrosAInsertar.push({
-                        titular_dni: titularDni,
-                        tipo: 'Titular',
-                        nombre: titularNombre,
-                        apellidos: titularApellidos,
-                        dni: titularDni
-                    });
-                }
-
-                // 3. Añadimos solo los invitados cuyo DNI no estuviera ya registrado para este titular
-                const dnisExistentes = new Set((existentes || []).map(r => r.dni));
-                for (const inv of listaInvitados) {
-                    if (!dnisExistentes.has(inv.dni)) {
-                        registrosAInsertar.push(inv);
-                        dnisExistentes.add(inv.dni);
-                    }
-                }
-
-                // 4. Insertamos los nuevos
-                if (registrosAInsertar.length > 0) {
-                    const { error: insertError } = await _supabase
-                        .from('mercadillo')
-                        .insert(registrosAInsertar);
-                    
-                    if (insertError) throw insertError;
-                }
-
-                // 5. Obtenemos el listado completo actualizado de ese titular para mostrarlo
-                const { data: todos, error: finalError } = await _supabase
-                    .from('mercadillo')
-                    .select('tipo, nombre, apellidos, dni')
-                    .eq('titular_dni', titularDni)
-                    .order('id', { ascending: true });
-
-                if (finalError) throw finalError;
-
-                const invitadosActuales = (todos || []).filter(r => r.tipo === 'Invitado');
+                const invitadosActuales = (todos || []).filter(r => r.out_tipo === 'Invitado');
                 const listaHtml = invitadosActuales.length === 0
                     ? '<p style="font-size:13px; color:#666; margin-top:8px;">Sin invitados registrados todavía.</p>'
                     : '<ul style="text-align:left; font-size:13px; margin-top:10px; background:#f9fafb; padding:10px; border-radius:8px; border:1px solid #e5e7eb;">' +
-                      invitadosActuales.map((inv, idx) => `<li style="margin-bottom:4px;"><strong>${idx + 1}.</strong> ${inv.nombre} ${inv.apellidos} (${inv.dni})</li>`).join('') +
+                      invitadosActuales.map((inv, idx) => `<li style="margin-bottom:4px;"><strong>${idx + 1}.</strong> ${inv.out_nombre} ${inv.out_apellidos} (${inv.out_dni})</li>`).join('') +
                       '</ul>';
 
                 Swal.fire({
@@ -447,7 +392,8 @@
 
             } catch (e) {
                 console.error(e);
-                Swal.fire('Error', 'No se pudo guardar el registro en el servidor. Inténtalo de nuevo.', 'error');
+                const detalle = e?.message || e?.details || JSON.stringify(e);
+                Swal.fire('Error', 'No se pudo guardar el registro: ' + detalle, 'error');
             }
         }
     </script>
