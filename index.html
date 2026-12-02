@@ -99,9 +99,9 @@
 
     <div class="max-w-md w-full mx-auto bg-white min-h-screen shadow-xl flex flex-col justify-between relative z-10">
         
-        <header class="bg-emerald-900 text-white pt-1 pb-0 px-0 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
+        <header class="bg-emerald-900 text-white pt-1 pb-4 px-4 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
             <!-- Tira fina de bombillas de colores -->
-            <div class="light-rope mb-5" aria-hidden="true">
+            <div class="light-rope mb-3" aria-hidden="true">
                 <span class="bulb bulb-red"></span>
                 <span class="bulb bulb-gold"></span>
                 <span class="bulb bulb-blue"></span>
@@ -118,132 +118,19 @@
                 <span class="bulb bulb-gold"></span>
             </div>
 
-            <div class="px-4">
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
-                    <span class="relative inline-block">
-                        <!-- Gorro de Papá Noel encajado sobre la esquina superior de la M -->
-                        <svg class="w-10 h-10 -top-4 -left-3.5 absolute transform -rotate-[22deg] pointer-events-none drop-shadow-md z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M12 45C15 21 33 11 51 20C44 27 43 37 45 45H12Z" fill="#DC2626"/>
-                            <path d="M12 45C15 25 27 15 41 17C32 23 28 34 29 45H12Z" fill="#B91C1C"/>
-                            <rect x="7" y="42" width="42" height="10" rx="5" fill="#FFFFFF"/>
-                            <circle cx="52" cy="21" r="6" fill="#FFFFFF"/>
-                        </svg>
-                        M
-                    </span>ERCADILLO<br>NAVIDEÑO
-                </h1>
-                <p class="text-emerald-100 text-sm mt-2 font-medium">Confirmación de Asistencia</p>
-            </div>
-
-            <!-- Escena panorámica: Palmeras, caravana hacia Belén y ciudad al fondo -->
-            <div class="w-full mt-2 pointer-events-none select-none" aria-hidden="true">
-                <svg class="w-full h-36 block" viewBox="0 0 600 175" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Degradado cálido terracota/dorado para la ciudad al fondo -->
-                        <linearGradient id="cityWarm" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FDE68A"/>
-                            <stop offset="50%" stop-color="#D97706"/>
-                            <stop offset="100%" stop-color="#78350F"/>
-                        </linearGradient>
-                        <linearGradient id="cityShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#B45309"/>
-                            <stop offset="100%" stop-color="#451A03"/>
-                        </linearGradient>
-                        <!-- Copa de palmera frondosa reutilizable -->
-                        <g id="palmera-frondas">
-                            <path d="M0,0 C-18,-18 -42,-16 -56,-2 C-40,-8 -22,-7 -4,2 Z"/>
-                            <path d="M0,0 C-24,-8 -48,2 -58,20 C-42,10 -22,5 -3,3 Z"/>
-                            <path d="M0,0 C-16,10 -34,26 -38,44 C-26,30 -14,16 -1,4 Z"/>
-                            <path d="M0,0 C-10,-28 -28,-38 -44,-34 C-28,-28 -14,-18 -2,-1 Z"/>
-                            <path d="M0,0 C2,-30 -8,-46 -22,-50 C-12,-36 -4,-20 0,0 Z"/>
-                            <path d="M0,0 C14,-28 32,-38 48,-32 C32,-26 16,-16 2,-1 Z"/>
-                            <path d="M0,0 C20,-16 44,-14 58,2 C42,-6 22,-5 4,2 Z"/>
-                            <path d="M0,0 C24,-4 46,8 54,26 C38,14 20,7 3,3 Z"/>
-                            <path d="M0,0 C16,12 30,28 32,46 C22,30 12,16 1,4 Z"/>
-                        </g>
-                    </defs>
-
-                    <!-- CIUDAD DE BELÉN (Derecha al fondo, cúpulas y torres cálidas) -->
-                    <g opacity="0.92">
-                        <!-- Torres y cúpulas lejanas -->
-                        <path d="M452,155 L452,130 Q462,118 472,130 L472,155 Z" fill="url(#cityShadow)"/>
-                        <path d="M475,155 L475,118 Q490,102 505,118 L505,155 Z" fill="url(#cityWarm)"/>
-                        <rect x="488" y="102" width="4" height="10" fill="#FDE68A"/>
-                        <!-- Minarete / Torre central -->
-                        <rect x="506" y="96" width="12" height="60" fill="url(#cityShadow)"/>
-                        <path d="M505,96 Q512,84 519,96 Z" fill="#FDE68A"/>
-                        <rect x="511" y="82" width="2" height="7" fill="#FDE68A"/>
-                        <!-- Gran cúpula principal -->
-                        <path d="M518,155 L518,112 C518,90 554,90 554,112 L554,155 Z" fill="url(#cityWarm)"/>
-                        <path d="M536,155 L536,112 C536,90 554,90 554,112 L554,155 Z" fill="url(#cityShadow)" opacity="0.55"/>
-                        <!-- Cúpulas derechas -->
-                        <path d="M552,155 L552,122 Q568,106 584,122 L584,155 Z" fill="url(#cityWarm)"/>
-                        <path d="M578,155 L578,128 Q590,116 600,128 L600,155 Z" fill="url(#cityShadow)"/>
-                        <!-- Arcos y puertas en sombra oscura -->
-                        <path d="M484,155 L484,143 A5,5 0 0,1 494,143 L494,155 Z" fill="#291202"/>
-                        <path d="M528,155 L528,138 A8,8 0 0,1 544,138 L544,155 Z" fill="#291202"/>
-                        <path d="M562,155 L562,143 A5,5 0 0,1 572,143 L572,155 Z" fill="#291202"/>
-                    </g>
-
-                    <!-- PALMERA PEQUEÑA IZQUIERDA (Segundo plano) -->
-                    <g fill="#022C22" opacity="0.88">
-                        <path d="M24,160 Q26,138 23,120 L27,120 Q30,138 28,160 Z"/>
-                        <use href="#palmera-frondas" transform="translate(25, 120) scale(0.45)"/>
-                    </g>
-
-                    <!-- PALMERA GRANDE IZQUIERDA (Primer plano) -->
-                    <g fill="#011F18">
-                        <path d="M58,162 Q63,115 55,66 L62,66 Q70,115 65,162 Z"/>
-                        <use href="#palmera-frondas" transform="translate(58, 66) scale(1.05)"/>
-                    </g>
-
-                    <!-- PALMERA GRANDE DERECHA (Delante de la ciudad) -->
-                    <g fill="#011F18">
-                        <path d="M556,160 Q552,122 558,82 L564,82 Q558,122 562,160 Z"/>
-                        <use href="#palmera-frondas" transform="translate(561, 82) scale(0.88)"/>
-                    </g>
-
-                    <!-- CARAVANA DE LOS TRES REYES MAGOS -->
-                    <!-- Rey 1 (Izquierda - Corona de picos) -->
-                    <g fill="#011F18">
-                        <!-- Camello -->
-                        <path d="M134,131 C131,137 132,144 139,148 L128,166 L133,166 L143,150 L145,166 L149,166 L147,149 C154,150 161,149 167,147 L179,166 L184,166 L173,148 L184,166 L189,166 L176,144 C181,142 186,140 190,138 C197,135 201,128 204,120 C206,117 208,115 212,116 L219,117 C221,117 222,114 221,112 C219,110 216,110 212,109 L210,106 L208,108 C204,109 201,112 198,118 C195,126 190,131 184,131 C179,131 174,126 169,123 C160,119 149,120 140,126 C137,128 135,129 134,131 Z"/>
-                        <path d="M134,131 C129,136 127,142 128,149" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M179,116 C189,120 199,121 208,116" stroke="#011F18" stroke-width="1.1" fill="none"/>
-                        <!-- Jinete con corona -->
-                        <path d="M148,123 C147,113 149,102 154,96 C157,93 161,93 164,97 L170,109 L179,114 L177,118 L167,114 L166,124 Z"/>
-                        <path d="M155,95 C154,91 156,87 160,87 C164,87 166,90 165,94 L167,96 L164,98 C162,99 158,98 155,95 Z"/>
-                        <polygon points="155,88 155,83 158,85.5 160.5,82 163,85.5 166,83 165,88"/>
-                    </g>
-
-                    <!-- Rey 2 (Centro - Ofrenda en mano) -->
-                    <g fill="#011F18">
-                        <!-- Camello -->
-                        <path d="M222,132 C219,138 220,145 227,149 L216,166 L221,166 L231,151 L233,166 L237,166 L235,150 C242,151 249,150 255,148 L267,166 L272,166 L261,149 L272,166 L277,166 L264,145 C269,143 274,141 278,139 C285,136 289,129 292,121 C294,118 296,116 300,117 L307,118 C309,118 310,115 309,113 C307,111 304,111 300,110 L298,107 L296,109 C292,110 289,113 286,119 C283,127 278,132 272,132 C267,132 262,127 257,124 C248,120 237,121 228,127 C225,129 223,130 222,132 Z"/>
-                        <path d="M222,132 C217,137 215,143 216,150" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M267,117 C277,121 287,122 296,117" stroke="#011F18" stroke-width="1.1" fill="none"/>
-                        <!-- Jinete con manto y cofre -->
-                        <path d="M236,124 C235,114 238,103 243,97 C246,94 250,94 253,98 L258,109 L266,110 L266,115 L255,116 L254,125 Z"/>
-                        <path d="M244,96 C243,91 245,87 249,87 C253,87 255,91 254,95 L256,97 L253,99 C251,100 247,99 244,96 Z"/>
-                        <path d="M244,88 L245,84 L249,85 L253,84 L254,88 Z"/>
-                    </g>
-
-                    <!-- Rey 3 (Derecha - Señalando hacia Belén) -->
-                    <g fill="#011F18">
-                        <!-- Camello -->
-                        <path d="M312,130 C309,136 310,143 317,147 L306,166 L311,166 L321,149 L323,166 L327,166 L325,148 C332,149 339,148 345,146 L357,166 L362,166 L351,147 L362,166 L367,166 L354,143 C359,141 364,139 368,137 C375,134 379,127 382,119 C384,116 386,114 390,115 L397,116 C399,116 400,113 399,111 C397,109 394,109 390,108 L388,105 L386,107 C382,108 379,111 376,117 C373,125 368,130 362,130 C357,130 352,125 347,122 C338,118 327,119 318,125 C315,127 313,128 312,130 Z"/>
-                        <path d="M312,130 C307,135 305,141 306,148" stroke="#011F18" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M357,115 C367,119 377,120 386,115" stroke="#011F18" stroke-width="1.1" fill="none"/>
-                        <!-- Jinete con brazo extendido hacia la ciudad -->
-                        <path d="M326,122 C325,112 328,101 333,95 C336,92 340,92 343,96 L348,104 L360,101 L361,105 L347,110 L344,123 Z"/>
-                        <circle cx="339" cy="89" r="4.2"/>
-                        <path d="M334,88 C334,83 338,80 342,81 C345,82 346,85 344,88 Z"/>
-                    </g>
-
-                    <!-- Suelo ondulado con textura de hierba -->
-                    <path d="M0,162 Q150,168 300,163 T600,157 L600,175 L0,175 Z" fill="#011F18"/>
-                    <path d="M0,162 L4,158 L7,162 L11,157 L14,162 L19,158 L22,162 L27,157 L31,162 L36,158 L40,162 L45,158 L49,163 L55,158 L60,163 L66,159 L72,163 L78,159 L84,164 L90,159 L96,164 L102,160 L108,164 L114,160 L120,165 L126,160 L132,165 L138,161 L144,165 L150,161 L156,165 L162,161 L168,165 L174,161 L180,165 L186,161 L192,165 L198,161 L204,165 L210,161 L216,165 L222,160 L228,165 L234,160 L240,164 L246,160 L252,164 L258,160 L264,164 L270,159 L276,164 L282,159 L288,163 L294,159 L300,163 L306,159 L312,163 L318,158 L324,163 L330,158 L336,162 L342,158 L348,162 L354,157 L360,162 L366,157 L372,161 L378,157 L384,161 L390,156 L396,161 L402,156 L408,160 L414,156 L420,160 L426,155 L432,160 L438,155 L444,159 L450,155 L456,159 L462,154 L468,159 L474,154 L480,158 L486,154 L492,158 L498,153 L504,158 L510,153 L516,157 L522,153 L528,157 L534,152 L540,157 L546,152 L552,157 L558,152 L564,157 L570,152 L576,157 L582,152 L588,157 L594,152 L600,157" fill="#011F18"/>
-                </svg>
-            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
+                <span class="relative inline-block">
+                    <!-- Gorro de Papá Noel encajado sobre la esquina superior de la M -->
+                    <svg class="w-9 h-9 -top-4 -left-3.5 absolute transform -rotate-[22deg] pointer-events-none drop-shadow-md z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 45C15 21 33 11 51 20C44 27 43 37 45 45H12Z" fill="#DC2626"/>
+                        <path d="M12 45C15 25 27 15 41 17C32 23 28 34 29 45H12Z" fill="#B91C1C"/>
+                        <rect x="7" y="42" width="42" height="10" rx="5" fill="#FFFFFF"/>
+                        <circle cx="52" cy="21" r="6" fill="#FFFFFF"/>
+                    </svg>
+                    M
+                </span>ERCADILLO NAVIDEÑO
+            </h1>
+            <p class="text-emerald-100 text-xs sm:text-sm mt-1 font-medium">Confirmación de Asistencia</p>
         </header>
 
         <div class="p-6 flex-grow space-y-6">
