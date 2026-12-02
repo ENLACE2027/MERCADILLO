@@ -231,7 +231,8 @@
 
             } catch (e) {
                 console.error(e);
-                Swal.fire('Error', 'No se pudo guardar el registro en el servidor. Inténtalo de nuevo.', 'error');
+                const detalleError = e?.message || e?.error_description || JSON.stringify(e);
+                Swal.fire('Error de Supabase', detalleError, 'error');
             }
         });
     </script>
