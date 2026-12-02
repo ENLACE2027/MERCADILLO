@@ -20,11 +20,11 @@
         <div class="p-6 flex-grow space-y-6">
             <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
                 <p class="text-xs text-gray-700 font-medium leading-relaxed">
-                    Completa tus datos como titular y añade a todos los invitados que te acompañarán. Si ya te habías inscrito antes y quieres añadir más invitados, introduce tus datos de titular y añade solo los nuevos.
+                    Completa tus datos como titular y añade a todos los invitados que te acompañarán al mercadillo navideño.
                 </p>
             </div>
 
-            <form id="form-mercadillo" onsubmit="enviarFormulario(event)" class="space-y-6">
+            <form id="form-mercadillo" onsubmit="guardarDatosMercadillo(event)" class="space-y-6">
                 
                 <!-- Datos del Titular -->
                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
@@ -50,7 +50,7 @@
                 <div id="lista-invitados" class="space-y-4"></div>
 
                 <div class="flex justify-center pt-1">
-                    <button type="button" onclick="crearTarjetaInvitado()" class="w-full border-2 border-dashed border-emerald-500 text-emerald-900 bg-emerald-50/70 font-bold p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors text-sm shadow-sm cursor-pointer">
+                    <button type="button" onclick="crearTarjetaInvitado()" class="w-full border-2 border-dashed border-emerald-500 text-emerald-900 bg-emerald-50/70 font-bold p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors text-sm shadow-sm">
                         <span>➕ Añadir Invitado</span>
                     </button>
                 </div>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-800 text-white font-bold p-4 rounded-xl shadow-lg text-lg hover:bg-emerald-900 transition-colors cursor-pointer">
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold p-4 rounded-xl shadow-lg text-lg hover:bg-emerald-900 transition-colors">
                     Confirmar Asistencia
                 </button>
             </form>
@@ -81,8 +81,42 @@
     </div>
 
     <script>
+        const SUPABASE_URL = "https://yubjsjmcgkwvyuynevzx.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_WK9UE5CyR8mRr_-9xsTuDg_Vv1QFt45";
+        
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
         function normalizarDni(valor) {
             return valor.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        }
+
+        function crearTarjetaInvitado() {
+            const container = document.getElementById('lista-invitados');
+            const card = document.createElement('div');
+            
+            card.className = "p-4 rounded-xl border-2 shadow-sm relative space-y-3 tarjeta-invitado border-gray-200 bg-gray-50/60";
+
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b pb-2 mb-2 border-gray-200">
+                    <span class="titulo-invitado text-xs uppercase font-extrabold tracking-wider text-emerald-900">Invitado</span>
+                    <button type="button" onclick="eliminarTarjetaInvitado(this)" class="text-red-500 font-bold text-xs bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 hover:bg-red-100 transition-colors">Eliminar</button>
+                </div>
+                
+                <div class="space-y-2.5">
+                    <input type="text" placeholder="Nombre del invitado" class="inv-nombre w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">
+                    <input type="text" placeholder="Apellidos del invitado" class="inv-apellidos w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">
+                    <input type="text" oninput="this.value = normalizarDni(this.value)" placeholder="DNI / Documento del invitado" class="inv-dni w-full p-3 text-sm border rounded-lg uppercase font-semibold focus:border-emerald-700 focus:outline-none bg-white">
+                </div>
+            `;
+            
+            container.appendChild(card);
+            reordenarTitulosVisuales();
+        }
+
+        function eliminarTarjetaInvitado(btn) {
+            const card = btn.closest('.tarjeta-invitado');
+            card.remove();
+            reordenarTitulosVisuales();
         }
 
         function reordenarTitulosVisuales() {
@@ -90,51 +124,12 @@
             tarjetas.forEach((card, index) => {
                 const titulo = card.querySelector('.titulo-invitado');
                 if (titulo) {
-                    titulo.innerText = 'Invitado ' + (index + 1);
+                    titulo.innerText = `Invitado ${index + 1}`;
                 }
             });
         }
 
-        function crearTarjetaInvitado() {
-            const container = document.getElementById('lista-invitados');
-            const card = document.createElement('div');
-            card.className = 'p-4 rounded-xl border-2 shadow-sm relative space-y-3 tarjeta-invitado border-gray-200 bg-gray-50/60';
-
-            card.innerHTML =
-                '<div class="flex justify-between items-center border-b pb-2 mb-2 border-gray-200">' +
-                    '<span class="titulo-invitado text-xs uppercase font-extrabold tracking-wider text-emerald-900">Invitado</span>' +
-                    '<button type="button" onclick="eliminarTarjeta(this)" class="text-red-500 font-bold text-xs bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 hover:bg-red-100 transition-colors cursor-pointer">Eliminar</button>' +
-                '</div>' +
-                '<div class="space-y-2.5">' +
-                    '<input type="text" placeholder="Nombre del invitado" class="inv-nombre w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">' +
-                    '<input type="text" placeholder="Apellidos del invitado" class="inv-apellidos w-full p-3 text-sm border rounded-lg focus:border-emerald-700 focus:outline-none bg-white">' +
-                    '<input type="text" oninput="this.value = normalizarDni(this.value)" placeholder="DNI / Documento del invitado" class="inv-dni w-full p-3 text-sm border rounded-lg uppercase font-semibold focus:border-emerald-700 focus:outline-none bg-white">' +
-                '</div>';
-
-            container.appendChild(card);
-            reordenarTitulosVisuales();
-        }
-
-        function eliminarTarjeta(btn) {
-            btn.closest('.tarjeta-invitado').remove();
-            reordenarTitulosVisuales();
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        const SUPABASE_URL = "https://yubjsjmcgkwvyuynevzx.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_WK9UE5CyR8mRr_-9xsTuDg_Vv1QFt45";
-        const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        async function enviarFormulario(event) {
+        async function guardarDatosMercadillo(event) {
             event.preventDefault();
 
             const checkLopd = document.getElementById('check-lopd');
@@ -153,7 +148,7 @@
             }
 
             const tarjetas = document.querySelectorAll('.tarjeta-invitado');
-            const listaInvitadosFormulario = [];
+            const listaInvitados = [];
 
             for (let i = 0; i < tarjetas.length; i++) {
                 const card = tarjetas[i];
@@ -162,16 +157,16 @@
                 const dni = normalizarDni(card.querySelector('.inv-dni').value);
 
                 if (!nombre && !apellidos && !dni) {
-                    Swal.fire('Tarjeta vacía', 'Has dejado vacía la tarjeta del Invitado ' + (i + 1) + '. Complétala o pulsa "Eliminar".', 'warning');
+                    Swal.fire('Tarjeta vacía', `Has dejado vacía la tarjeta del Invitado ${i + 1}. Complétala o pulsa "Eliminar".`, 'warning');
                     return;
                 }
 
                 if (!nombre || !apellidos || !dni) {
-                    Swal.fire('Faltan datos', 'Completa nombre, apellidos y DNI del Invitado ' + (i + 1) + '.', 'warning');
+                    Swal.fire('Faltan datos', `Completa nombre, apellidos y DNI del Invitado ${i + 1}.`, 'warning');
                     return;
                 }
 
-                listaInvitadosFormulario.push({
+                listaInvitados.push({
                     titular_dni: titularDni,
                     tipo: 'Invitado',
                     nombre: nombre,
@@ -183,6 +178,7 @@
             Swal.fire({ title: 'Registrando asistencia...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
 
             try {
+                // 1. Consultamos los registros que ya existen para este titular sin borrar nada
                 const { data: existentes, error: selectError } = await _supabase
                     .from('mercadillo')
                     .select('tipo, nombre, apellidos, dni')
@@ -192,8 +188,9 @@
 
                 const registrosAInsertar = [];
 
-                const titularYaExiste = (existentes || []).some(r => r.tipo === 'Titular');
-                if (!titularYaExiste) {
+                // 2. Si el titular no estaba registrado aún, lo añadimos
+                const yaExisteTitular = (existentes || []).some(r => r.tipo === 'Titular');
+                if (!yaExisteTitular) {
                     registrosAInsertar.push({
                         titular_dni: titularDni,
                         tipo: 'Titular',
@@ -203,15 +200,16 @@
                     });
                 }
 
-                const dnisYaRegistrados = new Set((existentes || []).map(r => r.dni));
-
-                for (const inv of listaInvitadosFormulario) {
-                    if (!dnisYaRegistrados.has(inv.dni)) {
+                // 3. Añadimos solo los invitados cuyo DNI no estuviera ya registrado para este titular
+                const dnisExistentes = new Set((existentes || []).map(r => r.dni));
+                for (const inv of listaInvitados) {
+                    if (!dnisExistentes.has(inv.dni)) {
                         registrosAInsertar.push(inv);
-                        dnisYaRegistrados.add(inv.dni);
+                        dnisExistentes.add(inv.dni);
                     }
                 }
 
+                // 4. Insertamos los nuevos
                 if (registrosAInsertar.length > 0) {
                     const { error: insertError } = await _supabase
                         .from('mercadillo')
@@ -220,55 +218,28 @@
                     if (insertError) throw insertError;
                 }
 
-                const { data: listaCompleta, error: finalSelectError } = await _supabase
+                // 5. Obtenemos el listado completo actualizado de ese titular para mostrarlo
+                const { data: todos, error: finalError } = await _supabase
                     .from('mercadillo')
                     .select('tipo, nombre, apellidos, dni')
                     .eq('titular_dni', titularDni)
                     .order('id', { ascending: true });
 
-                if (finalSelectError) throw finalSelectError;
+                if (finalError) throw finalError;
 
-                const titularesReg = (listaCompleta || []).filter(r => r.tipo === 'Titular');
-                const invitadosReg = (listaCompleta || []).filter(r => r.tipo === 'Invitado');
-                const totalAcumulado = (listaCompleta || []).length;
-
-                let htmlTitular = titularesReg.map(t =>
-                    '<div class="font-bold text-gray-800">' + escapeHtml(t.nombre) + ' ' + escapeHtml(t.apellidos) +
-                    ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(t.dni) + ')</span></div>'
-                ).join('');
-
-                let htmlInvitados = '<p class="text-xs text-gray-400 italic">Sin invitados añadidos por el momento.</p>';
-                if (invitadosReg.length > 0) {
-                    htmlInvitados = '<ul class="space-y-1.5 text-xs text-gray-700">' +
-                        invitadosReg.map((inv, idx) =>
-                            '<li class="flex justify-between items-center border-b border-gray-100 pb-1 last:border-0 last:pb-0">' +
-                                '<span><strong>' + (idx + 1) + '.</strong> ' + escapeHtml(inv.nombre) + ' ' + escapeHtml(inv.apellidos) + '</span>' +
-                                '<span class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-gray-200 text-gray-600">' + escapeHtml(inv.dni) + '</span>' +
-                            '</li>'
-                        ).join('') +
-                    '</ul>';
-                }
-
-                let htmlResumen =
-                    '<div class="text-left text-sm space-y-3 mt-2">' +
-                        '<p class="text-gray-600 text-center text-xs">' +
-                            'Total de asistentes registrados bajo tu titularidad: <strong class="text-emerald-900">' + totalAcumulado + '</strong>' +
-                        '</p>' +
-                        '<div class="bg-emerald-50 p-3 rounded-lg border border-emerald-200">' +
-                            '<span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 block mb-1">Titular</span>' +
-                            htmlTitular +
-                        '</div>' +
-                        '<div class="bg-gray-50 p-3 rounded-lg border border-gray-200 max-h-48 overflow-y-auto">' +
-                            '<span class="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 block mb-1.5">Invitados registrados (' + invitadosReg.length + ')</span>' +
-                            htmlInvitados +
-                        '</div>' +
-                    '</div>';
+                const invitadosActuales = (todos || []).filter(r => r.tipo === 'Invitado');
+                const listaHtml = invitadosActuales.length === 0
+                    ? '<p style="font-size:13px; color:#666; margin-top:8px;">Sin invitados registrados todavía.</p>'
+                    : '<ul style="text-align:left; font-size:13px; margin-top:10px; background:#f9fafb; padding:10px; border-radius:8px; border:1px solid #e5e7eb;">' +
+                      invitadosActuales.map((inv, idx) => `<li style="margin-bottom:4px;"><strong>${idx + 1}.</strong> ${inv.nombre} ${inv.apellidos} (${inv.dni})</li>`).join('') +
+                      '</ul>';
 
                 Swal.fire({
                     title: '¡Inscripción Confirmada!',
-                    html: htmlResumen,
+                    html: `<p style="font-size:14px;">Total asistentes en tu grupo: <strong>${(todos || []).length}</strong></p>
+                           <p style="font-size:12px; color:#065f46; font-weight:bold; margin-top:12px;">INVITADOS REGISTRADOS:</p>
+                           ${listaHtml}`,
                     icon: 'success',
-                    confirmButtonText: 'Entendido',
                     confirmButtonColor: '#065f46'
                 }).then(() => {
                     document.getElementById('form-mercadillo').reset();
@@ -277,8 +248,7 @@
 
             } catch (e) {
                 console.error(e);
-                const detalleError = e?.message || e?.error_description || JSON.stringify(e);
-                Swal.fire('Error de Supabase', detalleError, 'error');
+                Swal.fire('Error', 'No se pudo guardar el registro en el servidor. Inténtalo de nuevo.', 'error');
             }
         }
     </script>
