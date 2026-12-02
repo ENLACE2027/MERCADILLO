@@ -99,9 +99,9 @@
 
     <div class="max-w-md w-full mx-auto bg-white min-h-screen shadow-xl flex flex-col justify-between relative z-10">
         
-        <header class="bg-emerald-900 text-white pt-1 pb-6 px-6 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
+        <header class="bg-emerald-900 text-white pt-1 pb-0 px-0 text-center shadow-lg border-b-4 border-amber-500 relative overflow-hidden">
             <!-- Tira fina de bombillas de colores -->
-            <div class="light-rope mb-4" aria-hidden="true">
+            <div class="light-rope mb-5" aria-hidden="true">
                 <span class="bulb bulb-red"></span>
                 <span class="bulb bulb-gold"></span>
                 <span class="bulb bulb-blue"></span>
@@ -118,19 +118,77 @@
                 <span class="bulb bulb-gold"></span>
             </div>
 
-            <h1 class="text-2xl font-bold tracking-wide inline-flex items-center justify-center relative mt-1">
-                <span class="relative inline-block">
-                    <!-- Gorro de Papá Noel sobre la M -->
-                    <svg class="w-8 h-8 -top-5 -left-3.5 absolute transform -rotate-12 pointer-events-none drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M12 44C14 22 32 10 50 18C44 26 44 36 46 44H12Z" fill="#DC2626"/>
-                        <path d="M12 44C14 26 26 15 41 16C32 22 28 33 29 44H12Z" fill="#B91C1C"/>
-                        <rect x="8" y="41" width="42" height="10" rx="5" fill="#FFFFFF"/>
-                        <circle cx="52" cy="19" r="6" fill="#FFFFFF"/>
-                    </svg>
-                    M
-                </span>ercadillo Navideño
-            </h1>
-            <p class="text-emerald-100 text-sm mt-1">Confirmación de Asistencia</p>
+            <div class="px-4">
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wide leading-tight inline-block relative mt-2 uppercase">
+                    <span class="relative inline-block">
+                        <!-- Gorro de Papá Noel grande sobre la M -->
+                        <svg class="w-11 h-11 -top-7 -left-4 absolute transform -rotate-12 pointer-events-none drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 44C14 22 32 10 50 18C44 26 44 36 46 44H12Z" fill="#DC2626"/>
+                            <path d="M12 44C14 26 26 15 41 16C32 22 28 33 29 44H12Z" fill="#B91C1C"/>
+                            <rect x="8" y="41" width="42" height="10" rx="5" fill="#FFFFFF"/>
+                            <circle cx="52" cy="19" r="6.5" fill="#FFFFFF"/>
+                        </svg>
+                        M
+                    </span>ERCADILLO<br>NAVIDEÑO
+                </h1>
+                <p class="text-emerald-100 text-sm mt-2 font-medium">Confirmación de Asistencia</p>
+            </div>
+
+            <!-- Silueta en sombra de los Tres Reyes Magos y la Estrella de Belén -->
+            <div class="w-full mt-3 pointer-events-none select-none" aria-hidden="true">
+                <svg class="w-full h-24 block" viewBox="0 0 420 95" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Resplandor suave en el horizonte -->
+                    <defs>
+                        <radialGradient id="starGlow" cx="84%" cy="22%" r="35%">
+                            <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#064E3B" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="420" height="95" fill="url(#starGlow)"/>
+
+                    <!-- Estrella de Belén -->
+                    <g fill="#FCD34D" opacity="0.9">
+                        <polygon points="355,6 357.5,15 367,17.5 357.5,20 355,29 352.5,20 343,17.5 352.5,15"/>
+                        <path d="M352,18 L322,30 L353,19 Z" opacity="0.5"/>
+                    </g>
+
+                    <!-- Dunas de fondo más claras -->
+                    <path d="M0,72 Q120,56 240,68 T420,62 L420,95 L0,95 Z" fill="#047857" opacity="0.55"/>
+
+                    <!-- Rey Mago 1 (Izquierda) -->
+                    <g fill="#022C22" opacity="0.88" transform="translate(88, 30)">
+                        <!-- Camello -->
+                        <path d="M8,36 L10,50 L13,50 L13,38 L24,38 L25,50 L28,50 L28,36 Q33,34 35,28 L39,25 Q41,23 39,21 L35,22 Q32,26 28,27 Q23,20 18,20 Q13,20 10,27 Q5,28 4,34 L6,36 Z"/>
+                        <!-- Jinete con corona -->
+                        <path d="M16,20 L16,12 L21,12 L22,20 Z"/>
+                        <circle cx="18.5" cy="9.5" r="2.3"/>
+                        <polygon points="16.5,7.5 17.5,5 18.5,7 19.5,5 20.5,7.5"/>
+                    </g>
+
+                    <!-- Rey Mago 2 (Centro) -->
+                    <g fill="#022C22" opacity="0.92" transform="translate(168, 25)">
+                        <!-- Camello -->
+                        <path d="M8,38 L10,53 L13,53 L13,40 L25,40 L26,53 L29,53 L29,38 Q35,35 37,29 L41,26 Q43,24 41,22 L37,23 Q33,27 29,28 Q24,20 18.5,20 Q13,20 10,28 Q5,29 4,35 L6,38 Z"/>
+                        <!-- Jinete con corona -->
+                        <path d="M16,20 L16,11 L21.5,11 L22.5,20 Z"/>
+                        <circle cx="18.8" cy="8.5" r="2.4"/>
+                        <polygon points="16.8,6.5 17.8,4 18.8,6 19.8,4 20.8,6.5"/>
+                    </g>
+
+                    <!-- Rey Mago 3 (Derecha, mirando hacia la estrella) -->
+                    <g fill="#022C22" opacity="0.95" transform="translate(248, 28)">
+                        <!-- Camello -->
+                        <path d="M8,36 L10,51 L13,51 L13,38 L24,38 L25,51 L28,51 L28,36 Q33,34 35,28 L39,25 Q41,23 39,21 L35,22 Q32,26 28,27 Q23,20 18,20 Q13,20 10,27 Q5,28 4,34 L6,36 Z"/>
+                        <!-- Jinete con corona -->
+                        <path d="M16,20 L16,12 L21,12 L22,20 Z"/>
+                        <circle cx="18.5" cy="9.5" r="2.3"/>
+                        <polygon points="16.5,7.5 17.5,5 18.5,7 19.5,5 20.5,7.5"/>
+                    </g>
+
+                    <!-- Duna delantera en sombra oscura donde pisan -->
+                    <path d="M0,78 Q110,68 220,76 T420,72 L420,95 L0,95 Z" fill="#022C22" opacity="0.92"/>
+                </svg>
+            </div>
         </header>
 
         <div class="p-6 flex-grow space-y-6">
