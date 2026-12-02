@@ -20,7 +20,7 @@
         <div class="p-6 flex-grow space-y-6">
             <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
                 <p class="text-xs text-gray-700 font-medium leading-relaxed">
-                    Completa tus datos como titular y añade a todos los invitados que te acompañarán al mercadillo navideño.
+                    Completa tus datos como titular y añade a todos los invitados que te acompañarán. Si ya te habías inscrito antes y quieres añadir más invitados, introduce tus datos de titular y añade solo los nuevos.
                 </p>
             </div>
 
@@ -87,6 +87,16 @@
         let _supabase = null;
         if (window.supabase) {
             _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
 
         function normalizarDni(valor) {
@@ -160,7 +170,7 @@
             }
 
             const tarjetas = document.querySelectorAll('.tarjeta-invitado');
-            const listaInvitados = [];
+            const listaInvitadosFormulario = [];
 
             for (let i = 0; i < tarjetas.length; i++) {
                 const card = tarjetas[i];
@@ -168,73 +178,4 @@
                 const apellidos = card.querySelector('.inv-apellidos').value.trim();
                 const dni = normalizarDni(card.querySelector('.inv-dni').value);
 
-                if (!nombre && !apellidos && !dni) {
-                    Swal.fire('Tarjeta vacía', `Has dejado vacía la tarjeta del Invitado ${i + 1}. Complétala o pulsa "Eliminar".`, 'warning');
-                    return;
-                }
-
-                if (!nombre || !apellidos || !dni) {
-                    Swal.fire('Faltan datos', `Completa nombre, apellidos y DNI del Invitado ${i + 1}.`, 'warning');
-                    return;
-                }
-
-                listaInvitados.push({
-                    titular_dni: titularDni,
-                    tipo: 'Invitado',
-                    nombre: nombre,
-                    apellidos: apellidos,
-                    dni: dni
-                });
-            }
-
-            if (!_supabase) {
-                Swal.fire('Error', 'No se pudo inicializar la conexión con el servidor.', 'error');
-                return;
-            }
-
-            Swal.fire({ title: 'Registrando asistencia...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
-
-            try {
-                const { error: deleteError } = await _supabase
-                    .from('mercadillo')
-                    .delete()
-                    .eq('titular_dni', titularDni);
-                
-                if (deleteError) throw deleteError;
-
-                const registroTitular = {
-                    titular_dni: titularDni,
-                    tipo: 'Titular',
-                    nombre: titularNombre,
-                    apellidos: titularApellidos,
-                    dni: titularDni
-                };
-
-                const registrosFinales = [registroTitular, ...listaInvitados];
-
-                const { error: insertError } = await _supabase
-                    .from('mercadillo')
-                    .insert(registrosFinales);
-                
-                if (insertError) throw insertError;
-
-                const totalPersonas = registrosFinales.length;
-                Swal.fire({
-                    title: '¡Inscripción Confirmada!',
-                    text: `Se ha registrado correctamente tu asistencia (${totalPersonas} ${totalPersonas === 1 ? 'persona' : 'personas'} en total).`,
-                    icon: 'success',
-                    confirmButtonColor: '#065f46'
-                }).then(() => {
-                    document.getElementById('form-mercadillo').reset();
-                    document.getElementById('lista-invitados').innerHTML = '';
-                });
-
-            } catch (e) {
-                console.error(e);
-                const detalleError = e?.message || e?.error_description || JSON.stringify(e);
-                Swal.fire('Error de Supabase', detalleError, 'error');
-            }
-        });
-    </script>
-</body>
-</html>
+                if (!
